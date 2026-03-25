@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChatApp - Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/admin.css"/>
+</head>
+<body>
+
+<!-- Admin Login Screen -->
+<div id="adminLoginScreen" style="min-height:100vh;background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);display:flex;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:20px;padding:40px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,0.3)">
+    <div style="text-align:center;margin-bottom:28px">
+      <i class="fa fa-shield-halved" style="font-size:48px;color:#6c63ff"></i>
+      <h2 style="margin-top:10px;color:#1a1a2e;font-size:22px">Admin Panel</h2>
+      <p style="color:#8696a0;font-size:13px">Restricted access only</p>
+    </div>
+    <div id="adminAlert" style="display:none;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px;background:#ffe0e0;color:#c0392b"></div>
+    <form onsubmit="adminLogin(event)">
+      <div style="margin-bottom:14px">
+        <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:6px">Email</label>
+        <div style="position:relative">
+          <i class="fa fa-envelope" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#8696a0"></i>
+          <input id="adminEmail" type="email" placeholder="Admin email" required
+            style="width:100%;padding:12px 12px 12px 38px;border:1.5px solid #e0e0e0;border-radius:10px;font-size:14px;outline:none"/>
+        </div>
+      </div>
+      <div style="margin-bottom:14px">
+        <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:6px">Password</label>
+        <div style="position:relative">
+          <i class="fa fa-lock" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#8696a0"></i>
+          <input id="adminPassword" type="password" placeholder="Password" required
+            style="width:100%;padding:12px 12px 12px 38px;border:1.5px solid #e0e0e0;border-radius:10px;font-size:14px;outline:none"/>
+        </div>
+      </div>
+      <div style="margin-bottom:14px">
+        <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:6px">Admin Secret Key</label>
+        <div style="position:relative">
+          <i class="fa fa-key" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#8696a0"></i>
+          <input id="adminSecret" type="password" placeholder="Secret key" required
+            style="width:100%;padding:12px 12px 12px 38px;border:1.5px solid #e0e0e0;border-radius:10px;font-size:14px;outline:none"/>
+        </div>
+      </div>
+      <button type="submit" style="width:100%;padding:13px;background:#6c63ff;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer">
+        <i class="fa fa-sign-in-alt"></i> Login as Admin
+      </button>
+    </form>
+    <p style="text-align:center;margin-top:16px;font-size:13px;color:#888">
+      <a href="index.html" style="color:#6c63ff">← Back to User Login</a>
+    </p>
+  </div>
+</div>
+
+<!-- Admin Dashboard -->
+<div id="adminDashboard" style="display:none">
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="brand">
+      <i class="fa fa-comments"></i>
+      <span>ChatApp Admin</span>
+    </div>
+    <nav class="admin-nav">
+      <div class="nav-section">Main</div>
+      <a href="#" class="active" onclick="showSection('dashboard',this)"><i class="fa fa-chart-pie"></i> Dashboard</a>
+      <a href="#" onclick="showSection('users',this)"><i class="fa fa-users"></i> Users</a>
+      <div class="nav-section">Moderation</div>
+      <a href="#" onclick="showSection('reports',this)"><i class="fa fa-flag"></i> Reports</a>
+      <a href="#" onclick="showSection('chatHistory',this)"><i class="fa fa-message"></i> Chat History</a>
+      <div class="nav-section">System</div>
+      <a href="#" onclick="showSection('setup',this)"><i class="fa fa-gear"></i> Setup</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="admin-profile">
+        <div class="admin-avatar" id="adminAvatarSidebar">A</div>
+        <div class="admin-info">
+          <div class="name" id="adminNameSidebar">Admin</div>
+          <div class="role">Administrator</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button onclick="toggleSidebar()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#666;display:none" id="menuBtn">
+          <i class="fa fa-bars"></i>
+        </button>
+        <div class="page-title" id="pageTitle">Dashboard</div>
+      </div>
+      <div class="topbar-actions">
+        <span style="font-size:13px;color:#888" id="adminNameTop"></span>
+        <button class="btn-logout" onclick="adminLogout()"><i class="fa fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <div class="admin-content">
+
+      <!-- Dashboard Section -->
+      <div id="sec-dashboard" class="tab-content active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="icon purple"><i class="fa fa-users"></i></div>
+            <div class="stat-info"><div class="value" id="stat-total">0</div><div class="label">Total Users</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="icon green"><i class="fa fa-circle"></i></div>
+            <div class="stat-info"><div class="value" id="stat-online">0</div><div class="label">Online Now</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="icon red"><i class="fa fa-ban"></i></div>
+            <div class="stat-info"><div class="value" id="stat-blocked">0</div><div class="label">Blocked Users</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="icon blue"><i class="fa fa-message"></i></div>
+            <div class="stat-info"><div class="value" id="stat-messages">0</div><div class="label">Total Messages</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="icon orange"><i class="fa fa-flag"></i></div>
+            <div class="stat-info"><div class="value" id="stat-reports">0</div><div class="label">Pending Reports</div></div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="card-header">
+            <h5><i class="fa fa-users"></i> Recent Users</h5>
+            <button class="btn-action btn-view" onclick="showSection('users', document.querySelector('.admin-nav a:nth-child(3)'))">View All</button>
+          </div>
+          <div class="card-body">
+            <table class="admin-table">
+              <thead><tr><th>User</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+              <tbody id="recentUsersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users Section -->
+      <div id="sec-users" class="tab-content">
+        <div class="section-card">
+          <div class="card-header">
+            <h5><i class="fa fa-users"></i> All Users</h5>
+            <div class="search-bar">
+              <i class="fa fa-search"></i>
+              <input type="text" placeholder="Search users..." oninput="loadAdminUsers(this.value)"/>
+            </div>
+          </div>
+          <div class="card-body">
+            <table class="admin-table">
+              <thead><tr><th>User</th><th>Status</th><th>Reports</th><th>Joined</th><th>Actions</th></tr></thead>
+              <tbody id="usersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reports Section -->
+      <div id="sec-reports" class="tab-content">
+        <div class="section-card">
+          <div class="card-header"><h5><i class="fa fa-flag"></i> User Reports</h5></div>
+          <div class="card-body">
+            <table class="admin-table">
+              <thead><tr><th>Reported User</th><th>Reported By</th><th>Reason</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+              <tbody id="reportsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat History Section -->
+      <div id="sec-chatHistory" class="tab-content">
+        <div class="section-card">
+          <div class="card-header"><h5><i class="fa fa-message"></i> View Chat History</h5></div>
+          <div class="card-body">
+            <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+              <select id="histUser1" style="flex:1;padding:10px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:14px;outline:none">
+                <option value="">Select User 1</option>
+              </select>
+              <select id="histUser2" style="flex:1;padding:10px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:14px;outline:none">
+                <option value="">Select User 2</option>
+              </select>
+              <button onclick="loadChatHistory()" style="padding:10px 20px;background:#6c63ff;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer">
+                <i class="fa fa-search"></i> Load Chat
+              </button>
+              <button onclick="adminDeleteConversation()" style="padding:10px 20px;background:#ff4757;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer">
+                <i class="fa fa-trash"></i> Delete All
+              </button>
+            </div>
+            <div id="chatHistoryMessages" style="max-height:500px;overflow-y:auto;background:#f0f2f5;border-radius:12px;padding:16px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Setup Section -->
+      <div id="sec-setup" class="tab-content">
+        <div class="section-card">
+          <div class="card-header"><h5><i class="fa fa-gear"></i> Create Admin Account</h5></div>
+          <div class="card-body" style="max-width:400px">
+            <p style="color:#8696a0;font-size:13px;margin-bottom:16px">Use this to create additional admin accounts.</p>
+            <div id="setupAlert" style="display:none;padding:10px;border-radius:8px;font-size:13px;margin-bottom:12px"></div>
+            <form onsubmit="createAdmin(event)">
+              <div style="margin-bottom:12px">
+                <input id="setupUsername" type="text" placeholder="Username" required
+                  style="width:100%;padding:11px 14px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:14px;outline:none"/>
+              </div>
+              <div style="margin-bottom:12px">
+                <input id="setupEmail" type="email" placeholder="Email" required
+                  style="width:100%;padding:11px 14px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:14px;outline:none"/>
+              </div>
+              <div style="margin-bottom:12px">
+                <input id="setupPassword" type="password" placeholder="Password" required
+                  style="width:100%;padding:11px 14px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:14px;outline:none"/>
+              </div>
+              <div style="margin-bottom:16px">
+                <input id="setupSecret" type="password" placeholder="Admin Secret Key" required
+                  style="width:100%;padding:11px 14px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:14px;outline:none"/>
+              </div>
+              <button type="submit" style="padding:12px 24px;background:#6c63ff;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer">
+                Create Admin
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /admin-content -->
+  </main>
+</div>
+</div><!-- /adminDashboard -->
+
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChatApp</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="chat-app" id="chatApp">
+
+  
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="user-info">
+        <div class="avatar" id="myAvatar">U</div>
+        <div>
+          <div class="user-name" id="myUsername">User</div>
+          <div class="user-status"><i class="fa fa-circle" style="font-size:8px"></i> Online</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button title="Search Users" onclick="toggleSearchPanel()"><i class="fa fa-user-plus"></i></button>
+        <button title="Logout" onclick="logout()"><i class="fa fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <div class="input-wrap">
+        <i class="fa fa-search"></i>
+        <input type="text" id="chatSearch" placeholder="Search conversations..." oninput="filterChats(this.value)"/>
+      </div>
+    </div>
+
+    <div class="sidebar-tabs">
+      <button class="active" onclick="showTab('chats', this)">Chats</button>
+      <button onclick="showTab('users', this)">People</button>
+    </div>
+
+    <!-- Chat List -->
+    <div class="chat-list" id="chatListPanel">
+      <div id="chatList"></div>
+    </div>
+
+    <!-- Users List -->
+    <div class="chat-list" id="usersPanel" style="display:none">
+      <div class="search-box" style="padding:12px 16px 0">
+        <div class="input-wrap">
+          <i class="fa fa-search"></i>
+          <input type="text" id="userSearch" placeholder="Search users..." oninput="searchUsers(this.value)"/>
+        </div>
+      </div>
+      <div id="usersList"></div>
+    </div>
+  </div>
+
+  <!-- CHAT WINDOW -->
+  <div class="chat-window" id="chatWindow">
+
+    <!-- Empty state -->
+    <div class="empty-chat" id="emptyChat">
+      <i class="fa fa-comments"></i>
+      <h4>Welcome to ChatApp</h4>
+      <p>Select a conversation or find someone to chat with</p>
+    </div>
+
+    <!-- Active chat -->
+    <div id="activeChatArea" style="display:none; flex-direction:column; height:100%">
+      <div class="chat-header">
+        <div class="peer-info">
+          <button class="back-btn" onclick="backToSidebar()" style="background:none;border:none;font-size:20px;color:#888;cursor:pointer;display:none" id="backBtn">
+            <i class="fa fa-arrow-left"></i>
+          </button>
+          <div class="avatar" id="peerAvatar">U</div>
+          <div>
+            <div class="peer-name" id="peerName">User</div>
+            <div class="peer-status" id="peerStatus">Offline</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button title="Clear Chat" onclick="clearChat()"><i class="fa fa-trash"></i></button>
+          <button title="Report User" onclick="reportUser()"><i class="fa fa-flag"></i></button>
+          <button title="More options"><i class="fa fa-ellipsis-v"></i></button>
+        </div>
+      </div>
+
+      <div class="messages-area" id="messagesArea">
+        <div class="typing-indicator" id="typingIndicator">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div style="position:relative">
+        <div class="emoji-picker" id="emojiPicker">
+          <div class="emoji-grid" id="emojiGrid"></div>
+        </div>
+        <div class="message-input-area">
+          <button class="emoji-btn" onclick="toggleEmoji()"><i class="fa-regular fa-face-smile"></i></button>
+          <input type="text" id="msgInput" placeholder="Type a message..."
+            onkeydown="handleKeyDown(event)" oninput="handleTyping()"/>
+          <button class="send-btn" onclick="sendMessage()"><i class="fa fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.socket.io/4.7.1/socket.io.min.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>
